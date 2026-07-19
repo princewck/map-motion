@@ -37,7 +37,7 @@ GitHub Release 使用 `vX.Y.Z` 标签；DMG 的资产名固定为 `MapMotion-Des
 3. 新建 `releases/vX.Y.Z/`，写入发布说明、manifest 和 checksums。
 4. 更新 `releases/latest.json` 与根目录 `CHANGELOG.md`。
 5. 提交并推送元数据，创建带注释的 `vX.Y.Z` 标签。
-6. `publish-release.yml` 从受控暂存地址下载文件，校验 manifest 中的字节数与 SHA-256，再用仓库级 `GITHUB_TOKEN` 创建 GitHub Release 并上传资产。
+6. 创建 GitHub Release，将经过校验的 `MapMotion-Desktop.dmg` 作为资产上传。
 7. 验证 latest 下载地址、资产大小、哈希和安装行为。
 
 ## 发布门禁
