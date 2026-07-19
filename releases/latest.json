@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "0.1.7",
-  "tag": "v0.1.7",
-  "publishedAt": "2026-07-19T11:23:29Z",
-  "releaseUrl": "https://github.com/princewck/map-motion/tree/v0.1.7/releases/v0.1.7",
-  "manifestUrl": "https://raw.githubusercontent.com/princewck/map-motion/main/releases/v0.1.7/manifest.json",
+  "version": "0.1.8",
+  "tag": "v0.1.8",
+  "publishedAt": "2026-07-19T13:35:54Z",
+  "releaseUrl": "https://github.com/princewck/map-motion/tree/v0.1.8/releases/v0.1.8",
+  "manifestUrl": "https://raw.githubusercontent.com/princewck/map-motion/main/releases/v0.1.8/manifest.json",
   "downloadUrl": "https://github.com/princewck/map-motion/raw/refs/heads/main/releases/latest/MapMotion-Desktop.dmg"
 }

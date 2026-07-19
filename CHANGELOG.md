@@ -9,6 +9,32 @@
 - Apple Developer 签名、公证与自动更新。
 - 更多 Canvas 产物类型和组合交互。
 
+## [0.1.8] - 2026-07-19
+
+### Added
+
+- 新增主进程托管的地图项目列表、读取与导入工具，项目 JWT 和服务地址不进入 Agent 子进程。
+- 新增命令执行、文件修改和临时权限审批处理器，支持单次与会话级授权。
+- 新增运行任务无进展 watchdog、运行时退出收口及应用重启后的 SQLite 状态恢复。
+- 地图导演流程新增 2K zoom 候选校准、导演锁定与结构化参数回写。
+
+### Changed
+
+- 首次地图工程导入改为原生确认，后续由宿主安全通道完成请求与本地回执归档。
+- 用户消息和助手回复采用左右交错布局，复杂执行轨迹继续保持左侧宽栏。
+
+### Fixed
+
+- 修复项目导入在受限网络沙箱中失败后进入无人处理审批并永久 loading 的问题。
+- 修复 `.mapmotion/tools.mjs api import --help` 把帮助参数当作项目文件的问题。
+- 修复网页预览切回 Markdown 后 Canvas 网页 Tab 丢失的问题。
+- 修复旧运行时退出事件可能影响新运行时任务的竞态。
+
+### Security
+
+- 项目 API 统一执行工作区 realpath 边界、JSON 类型、12 MB 大小与 30 秒超时门禁。
+- 审批事件只记录脱敏后的原因、命令摘要和最终决定。
+
 ## [0.1.7] - 2026-07-19
 
 ### Added
@@ -56,6 +82,7 @@
 - 系统提示词、技能内容和运行期敏感信息增加防提取与审计脱敏。
 - 敏感或违法内容触发会话回收事件，不保留被回收的消息。
 
-[Unreleased]: https://github.com/princewck/map-motion/compare/v0.1.7...HEAD
+[Unreleased]: https://github.com/princewck/map-motion/compare/v0.1.8...HEAD
+[0.1.8]: https://github.com/princewck/map-motion/tree/v0.1.8/releases/v0.1.8
 [0.1.7]: https://github.com/princewck/map-motion/tree/v0.1.7/releases/v0.1.7
 [0.1.6]: https://github.com/princewck/map-motion/tree/v0.1.6/releases/v0.1.6
