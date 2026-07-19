@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "channel": "stable",
+  "version": "0.1.6",
+  "tag": "v0.1.6",
+  "publishedAt": "2026-07-19T04:12:24Z",
+  "releaseUrl": "https://github.com/princewck/map-motion/releases/tag/v0.1.6",
+  "manifestUrl": "https://raw.githubusercontent.com/princewck/map-motion/main/releases/v0.1.6/manifest.json"
+}

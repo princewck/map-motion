@@ -1,0 +1,8 @@
+# Release binaries belong to GitHub Release Assets, not Git history.
+releases/**/*.dmg
+releases/**/*.zip
+releases/**/*.exe
+releases/**/*.AppImage
+releases/**/*.blockmap
+
+.DS_Store
