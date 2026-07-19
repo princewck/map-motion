@@ -1,0 +1,110 @@
+name: Publish desktop release
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/publish-release.yml
+      - releases/latest.json
+      - releases/v*/manifest.json
+      - releases/v*/README.md
+      - releases/v*/checksums.txt
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desktop-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Verify and publish DMG
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out release metadata
+        uses: actions/checkout@v4
+
+      - name: Resolve current release
+        id: release
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(jq -r '.version' releases/latest.json)"
+          tag="$(jq -r '.tag' releases/latest.json)"
+          manifest="releases/${tag}/manifest.json"
+          notes="releases/${tag}/README.md"
+
+          test -f "${manifest}"
+          test -f "${notes}"
+          test "$(jq -r '.version' "${manifest}")" = "${version}"
+          test "$(jq -r '.tag' "${manifest}")" = "${tag}"
+
+          echo "version=${version}" >> "${GITHUB_OUTPUT}"
+          echo "tag=${tag}" >> "${GITHUB_OUTPUT}"
+          echo "manifest=${manifest}" >> "${GITHUB_OUTPUT}"
+          echo "notes=${notes}" >> "${GITHUB_OUTPUT}"
+
+      - name: Download and verify release asset
+        id: asset
+        env:
+          MANIFEST: ${{ steps.release.outputs.manifest }}
+          STAGING_URL: https://map.chengkai.wang/downloads/MapMotion-Desktop.dmg
+        shell: bash
+        run: |
+          set -euo pipefail
+          asset_name="$(jq -r '.platforms[0].asset.name' "${MANIFEST}")"
+          expected_sha="$(jq -r '.platforms[0].asset.sha256' "${MANIFEST}")"
+          expected_bytes="$(jq -r '.platforms[0].asset.bytes' "${MANIFEST}")"
+          asset_path="${RUNNER_TEMP}/${asset_name}"
+
+          curl --fail --location --retry 4 --retry-all-errors \
+            --output "${asset_path}" "${STAGING_URL}"
+
+          actual_sha="$(sha256sum "${asset_path}" | awk '{print $1}')"
+          actual_bytes="$(stat --format='%s' "${asset_path}")"
+          test "${actual_sha}" = "${expected_sha}"
+          test "${actual_bytes}" = "${expected_bytes}"
+
+          echo "name=${asset_name}" >> "${GITHUB_OUTPUT}"
+          echo "path=${asset_path}" >> "${GITHUB_OUTPUT}"
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+          VERSION: ${{ steps.release.outputs.version }}
+          NOTES: ${{ steps.release.outputs.notes }}
+          ASSET_PATH: ${{ steps.asset.outputs.path }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release edit "${TAG}" \
+              --title "MapMotion Desktop v${VERSION}" \
+              --notes-file "${NOTES}" \
+              --latest
+          else
+            gh release create "${TAG}" \
+              --verify-tag \
+              --title "MapMotion Desktop v${VERSION}" \
+              --notes-file "${NOTES}" \
+              --latest
+          fi
+
+          gh release upload "${TAG}" "${ASSET_PATH}" --clobber
+
+      - name: Verify published asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+          ASSET_NAME: ${{ steps.asset.outputs.name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          published="$(gh release view "${TAG}" --json assets \
+            --jq '.assets[].name' | grep -Fx "${ASSET_NAME}")"
+          test "${published}" = "${ASSET_NAME}"
