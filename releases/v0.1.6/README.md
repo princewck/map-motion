@@ -4,7 +4,7 @@
 
 ## 下载
 
-- [MapMotion-Desktop.dmg](https://github.com/princewck/map-motion/releases/download/v0.1.6/MapMotion-Desktop.dmg)
+- [MapMotion-Desktop.dmg](https://github.com/princewck/map-motion/raw/refs/tags/v0.1.6/releases/v0.1.6/MapMotion-Desktop.dmg)
 - 架构：macOS Apple Silicon（arm64）
 - 文件大小：209,481,993 bytes（约 200 MiB）
 

@@ -1,5 +1,4 @@
-# Release binaries belong to GitHub Release Assets, not Git history.
-releases/**/*.dmg
+# Desktop binaries are tracked by Git LFS via .gitattributes.
 releases/**/*.zip
 releases/**/*.exe
 releases/**/*.AppImage

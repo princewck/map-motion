@@ -5,7 +5,7 @@
   "version": "0.1.6",
   "tag": "v0.1.6",
   "publishedAt": "2026-07-19T04:12:24Z",
-  "releaseUrl": "https://github.com/princewck/map-motion/releases/tag/v0.1.6",
+  "releaseUrl": "https://github.com/princewck/map-motion/tree/v0.1.6/releases/v0.1.6",
   "platforms": [
     {
       "os": "macos",
@@ -15,7 +15,7 @@
         "contentType": "application/x-apple-diskimage",
         "bytes": 209481993,
         "sha256": "91dcc91f6f57a21c6a313549872446fbd8d03217a2c17f0f6c457aa658129c2b",
-        "downloadUrl": "https://github.com/princewck/map-motion/releases/download/v0.1.6/MapMotion-Desktop.dmg"
+        "downloadUrl": "https://github.com/princewck/map-motion/raw/refs/tags/v0.1.6/releases/v0.1.6/MapMotion-Desktop.dmg"
       }
     }
   ],

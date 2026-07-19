@@ -38,4 +38,4 @@
 - 敏感或违法内容触发会话回收事件，不保留被回收的消息。
 
 [Unreleased]: https://github.com/princewck/map-motion/compare/v0.1.6...HEAD
-[0.1.6]: https://github.com/princewck/map-motion/releases/tag/v0.1.6
+[0.1.6]: https://github.com/princewck/map-motion/tree/v0.1.6/releases/v0.1.6
