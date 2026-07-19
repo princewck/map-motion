@@ -9,6 +9,25 @@
 - Apple Developer 签名、公证与自动更新。
 - 更多 Canvas 产物类型和组合交互。
 
+## [0.1.7] - 2026-07-19
+
+### Added
+
+- Canvas 新增多标签页，可在同一会话中保留并切换多个 Markdown、地图及其他可视化产物。
+- 新增地图工程行内引用协议，支持在右侧 Canvas 打开真实工程详情。
+- 新增地图详情页与桌面宿主的安全 `postMessage` 状态桥，可复制或插入时间轴、帧率、相机和选择态参数。
+
+### Changed
+
+- Markdown 与地图引用统一为紧凑的行内图标标签，支持悬浮详情、完整标题提示和整体删除。
+- 输入框移除自动工作区标签和传统富文本工具栏，保留 Markdown、快捷键、附件与 MCP 入口。
+- 侧边栏收起入口与输入区布局进一步简化，减少常驻控件对创作空间的占用。
+
+### Fixed
+
+- 裸 Markdown URL 现在会自动识别、高亮并按链接处理。
+- 修复引用标签过长、发送按钮或标题在桌面窗口中异常换行的问题。
+
 ## [0.1.6] - 2026-07-19
 
 ### Added
@@ -37,5 +56,6 @@
 - 系统提示词、技能内容和运行期敏感信息增加防提取与审计脱敏。
 - 敏感或违法内容触发会话回收事件，不保留被回收的消息。
 
-[Unreleased]: https://github.com/princewck/map-motion/compare/v0.1.6...HEAD
+[Unreleased]: https://github.com/princewck/map-motion/compare/v0.1.7...HEAD
+[0.1.7]: https://github.com/princewck/map-motion/tree/v0.1.7/releases/v0.1.7
 [0.1.6]: https://github.com/princewck/map-motion/tree/v0.1.6/releases/v0.1.6

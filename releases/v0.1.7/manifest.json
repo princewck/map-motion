@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "product": "MapMotion Desktop",
+  "channel": "stable",
+  "version": "0.1.7",
+  "tag": "v0.1.7",
+  "publishedAt": "2026-07-19T11:23:29Z",
+  "releaseUrl": "https://github.com/princewck/map-motion/tree/v0.1.7/releases/v0.1.7",
+  "platforms": [
+    {
+      "os": "macos",
+      "arch": "arm64",
+      "asset": {
+        "name": "MapMotion-Desktop.dmg",
+        "contentType": "application/x-apple-diskimage",
+        "bytes": 209554315,
+        "sha256": "41186609420a619221dd213585200fbdbe37c446eb07ae79e0eb624559300cc5",
+        "downloadUrl": "https://github.com/princewck/map-motion/raw/refs/tags/v0.1.7/releases/v0.1.7/MapMotion-Desktop.dmg"
+      }
+    }
+  ],
+  "runtime": {
+    "version": "0.141.0",
+    "bundled": true
+  },
+  "skillVault": {
+    "contentVersion": "34abf7b018dab7704cb390f5",
+    "skills": 12,
+    "resources": 58,
+    "plaintextIncluded": false
+  },
+  "security": {
+    "signed": false,
+    "notarized": false
+  }
+}
