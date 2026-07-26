@@ -9,6 +9,27 @@
 - Apple Developer 签名、公证与自动更新。
 - 更多 Canvas 产物类型和组合交互。
 
+## [0.1.9] - 2026-07-26
+
+### Added
+
+- 地图 Canvas 新增时间段引用，可抓取代表帧并将时间、帧号、相机与图片上下文回填到输入框。
+- 新增选题、稿件、封面、素材、地图、音频、视频和发布八模块创作项目协议。
+- 新增“选择素材”快捷流程。
+
+### Changed
+
+- 执行轨迹改为人类可读的公开摘要，只展示任务动作与结果。
+- 仅生成产物的回合会明确提示在 Canvas 查看并继续修改。
+
+### Fixed
+
+- 修复 Agent 正常收口后偶发没有最终回复的问题。
+
+### Security
+
+- 公开执行摘要不再展示内部技能、工具、命令、路径、参数、输出或隐含推理。
+
 ## [0.1.8] - 2026-07-19
 
 ### Added
@@ -82,7 +103,8 @@
 - 系统提示词、技能内容和运行期敏感信息增加防提取与审计脱敏。
 - 敏感或违法内容触发会话回收事件，不保留被回收的消息。
 
-[Unreleased]: https://github.com/princewck/map-motion/compare/v0.1.8...HEAD
+[Unreleased]: https://github.com/princewck/map-motion/compare/v0.1.9...HEAD
+[0.1.9]: https://github.com/princewck/map-motion/tree/v0.1.9/releases/v0.1.9
 [0.1.8]: https://github.com/princewck/map-motion/tree/v0.1.8/releases/v0.1.8
 [0.1.7]: https://github.com/princewck/map-motion/tree/v0.1.7/releases/v0.1.7
 [0.1.6]: https://github.com/princewck/map-motion/tree/v0.1.6/releases/v0.1.6

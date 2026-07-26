@@ -6,9 +6,9 @@ MapMotion Desktop 是面向地图可视化与视频生产的本地智能创作�
 
 [下载最新 macOS Apple Silicon 版本](https://github.com/princewck/map-motion/raw/refs/heads/main/releases/latest/MapMotion-Desktop.dmg)
 
-当前稳定版本：`v0.1.8`。本安装包适用于 Apple Silicon（M1、M2、M3、M4）Mac。
+当前稳定版本：`v0.1.9`。本安装包适用于 Apple Silicon（M1、M2、M3、M4）Mac。
 
-也可以查看 [v0.1.8 版本目录](releases/v0.1.8/)中的版本说明、文件大小与 SHA-256 校验值。安装包由 Git LFS 管理。
+也可以查看 [v0.1.9 版本目录](releases/v0.1.9/)中的版本说明、文件大小与 SHA-256 校验值。安装包由 Git LFS 管理。
 
 ## 安装
 
@@ -26,7 +26,7 @@ MapMotion Desktop 是面向地图可视化与视频生产的本地智能创作�
 shasum -a 256 ~/Downloads/MapMotion-Desktop.dmg
 ```
 
-将结果与当前版本的 [`checksums.txt`](releases/v0.1.8/checksums.txt) 对比。
+将结果与当前版本的 [`checksums.txt`](releases/v0.1.9/checksums.txt) 对比。
 
 ## 核心能力
 
@@ -46,6 +46,6 @@ shasum -a 256 ~/Downloads/MapMotion-Desktop.dmg
 - [完整 Changelog](CHANGELOG.md)
 - [发布目录约定](releases/README.md)
 - [最新机器可读版本索引](releases/latest.json)
-- [v0.1.8 发布说明](releases/v0.1.8/README.md)
+- [v0.1.9 发布说明](releases/v0.1.9/README.md)
 
 本仓库用于 MapMotion Desktop 的公开发行、版本说明和安装包下载。大文件使用 Git LFS 保存，产品源码在独立的开发仓库维护。
